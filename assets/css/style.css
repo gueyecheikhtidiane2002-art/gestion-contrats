@@ -1,0 +1,126 @@
+/* ============================================================
+   Charte graphique : sobre, professionnelle, teintes finance/audit
+   Couleur principale : bleu marine (confiance, institutionnel)
+   Couleur d'accent   : bleu-sarcelle (lisibilité des indicateurs)
+   ============================================================ */
+:root {
+  --primary: #1a2b4c;       /* bleu marine - en-têtes, sidebar */
+  --primary-light: #24395f;
+  --accent: #0d9488;        /* teal - boutons d'action, liens actifs */
+  --accent-dark: #0b7d73;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --success: #16a34a;
+  --bg: #f4f6f9;
+  --text: #1f2937;
+  --border: #e5e7eb;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- Page de connexion ---------- */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, var(--accent) 150%);
+}
+.login-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  overflow: hidden;
+  max-width: 900px;
+  width: 100%;
+}
+.login-card .brand-side {
+  background: var(--primary);
+  color: #fff;
+  padding: 50px 40px;
+}
+.login-card .brand-side h1 { font-size: 1.6rem; font-weight: 700; }
+.login-card .form-side { padding: 50px 40px; }
+
+/* ---------- Layout général ---------- */
+.sidebar {
+  background-color: var(--primary);
+  min-height: 100vh;
+  color: #fff;
+  width: 250px;
+}
+.sidebar .brand {
+  padding: 20px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.sidebar a {
+  color: rgba(255,255,255,.85);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  transition: background .15s;
+}
+.sidebar a:hover, .sidebar a.active {
+  background-color: var(--accent);
+  color: #fff;
+}
+.sidebar .role-badge {
+  font-size: .72rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.15);
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+}
+
+.main-content { padding: 24px; }
+
+.card-stat {
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  padding: 20px;
+}
+.card-stat.bg-primary-custom { background: var(--primary); }
+.card-stat.bg-accent { background: var(--accent); }
+.card-stat.bg-warning-custom { background: var(--warning); }
+.card-stat.bg-danger-custom { background: var(--danger); }
+.card-stat h3 { font-size: 1.9rem; font-weight: 700; margin-bottom: 0; }
+.card-stat span { font-size: .85rem; opacity: .9; }
+
+.btn-accent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-accent:hover { background-color: var(--accent-dark); color: #fff; }
+
+.card { border: none; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.table thead { background-color: var(--primary); color: #fff; }
+.bg-orange { background-color: #ea580c !important; }
+
+footer.app-footer {
+  text-align: center;
+  padding: 14px;
+  font-size: .82rem;
+  color: #6b7280;
+}
+
+@media (max-width: 768px) {
+  .sidebar { position: fixed; z-index: 1050; left: -260px; transition: left .2s; }
+  .sidebar.show { left: 0; }
+}
